@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task List</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+
+<body>
+
+    <%- include('navbar') %>
+
+    <div class="container">
+        <h1>ADDED Task Page</h1>
+
+       <ul class="task-list">
+    <% for(let task = 0; task < result.length; task++) { %>
+
+        <li class="task-item">
+            <div class="task-title">
+                <%= result[task].task %>
+            </div>
+
+            <div class="task-description">
+                <%= result[task].description %>
+            </div>
+            <a href="/delete/<%=result[task]._id%>"class="delete-item">Delete</a>
+            <a href="/Update/<%=result[task]._id%>"class="Update-item">Update</a>
+        </li>
+
+    <% } %>
+</ul>
+<!-- 
+        <form class="todo-form" action="/add" method="POST">
+
+            <input
+                class="input"
+                type="text"
+                name="title"
+                placeholder="Enter Task Title"
+                required
+            >
+
+            <br><br>
+
+            <textarea
+                class="input"
+                name="description"
+                id="description"
+                placeholder="Enter Task Description"
+                required
+            ></textarea>
+
+            <br><br>
+
+            <button class="btn" type="submit">
+                Add New Task
+            </button>
+
+        </form> -->
+    </div>
+
+</body>
+</html>
